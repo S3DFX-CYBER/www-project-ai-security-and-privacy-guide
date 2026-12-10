@@ -144,7 +144,7 @@ sidebar:
   </div>
 </section>
 
-<div class="py-16 px-2 sm:px-4 lg:px-8 bg-[#F1F1F1]">
+<div id="leadership" class="py-16 px-2 sm:px-4 lg:px-8 bg-[#F1F1F1]">
   <div class="container mx-auto p-0">
     <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-8 text-center">
       OWASP AI Exchange Project Leadership
@@ -186,6 +186,7 @@ sidebar:
 
 <!-- OWASP AI Project Leader Section -->
 <section
+  id="leader"
   class="w-full bg-white py-14 px-4 sm:px-6 md:px-10 font-['Roboto'] text-center sm:text-left"
 >
   <h2
@@ -278,13 +279,6 @@ sidebar:
       background-color: #fff;
     }
 
-## OWASP AI Exchange Project Leadership
-
-Leadership team:
-- Behnaz Karimi
-- Aruneesh Salhotra
-- Rob van der Veer
-
     /* Logo + title row */
     #platforms .platform-header {
       display: flex;
@@ -306,10 +300,6 @@ Leadership team:
       font-weight: 600 !important;
       color: #111827;
     }
-
-Founder of **OWASP AI Exchange**, OpenCRE, and author of the Agile guide at SAMM.
-Lead author of ISO/IEC 5338 on AI lifecycle, working group member of ISO/IEC 27090/91 on AI security and privacy, and co-editor/expert of CEN/CENELEC JTC21/WG5 for the EU AI Act.  
-Chief AI Officer at Software Improvement Group, the company that donated the initial framework of AI threats and controls to the Exchange.
 
     #platforms p {
       font-size: 0.9rem !important;
@@ -411,4 +401,82 @@ Chief AI Officer at Software Improvement Group, the company that donated the ini
   }
 }
 
+/* ---------------------------------------------------------------------------
+   Undo the global mobile leaks coming from static/css/custom-style.css.
+
+   Those rules are written for other sections (sponsor / media / home) but use
+   unscoped utility-class selectors, so inside their @media (max-width: 768px)
+   blocks they also match elements on this page:
+
+     .flex.justify-center.items-center img  -> height: 24px !important  (~L1233)
+     .bg-white                              -> padding/display/flex      (~L1363)
+     .object-cover / .h-64                  -> height: 200px !important  (~L1417)
+
+   They are all !important, so a class-only override cannot win on specificity.
+   These rules are therefore scoped by ID (1,x,x) and confined to this page.
+   Values mirror the Tailwind utilities that the leaked rules overwrite.
+   --------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  /* .bg-white turned <section> into a flex row, pushing the h2 into a column
+     beside the card and bio. Restore block flow and the py-14 / px-4 padding. */
+  #leader {
+    display: block !important;
+    min-height: 0 !important;
+    padding: 3.5rem 1rem !important;
+  }
+
+  /* .p-6 was rewritten to 12px 20px by the .bg-white rule; restore p-4. */
+  #leader .profile-card {
+    padding: 1rem !important;
+  }
+
+  /* .flex.justify-center.items-center img forced height:24px !important,
+     collapsing the portrait to a strip. Restore the intrinsic 254x273 ratio. */
+  #leader .profile-card img {
+    height: auto !important;
+    aspect-ratio: 254 / 273;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  /* .bg-white added 12px/20px padding and a 44px min-height to the buttons. */
+  #leader .contact-buttons a {
+    padding: 0.5rem 1rem !important;
+    min-height: 0 !important;
+  }
+
+  /* .object-cover forced height:200px !important, turning the w-60 h-60
+     leadership portraits into 240x200 ovals. Restore 15rem x 15rem circles. */
+  #leadership img {
+    width: 15rem;
+    height: 15rem !important;
+  }
+
+  /* .bg-white added 12px/20px padding to the 40x40 icon tiles. With border-box
+     that leaves a 0px content box, and preflight's img{max-width:100%} then
+     resolves to 0, so the Slack <img> disappeared. Restore the tile box. */
+  #contact-form a.bg-white {
+    padding: 0 !important;
+    min-height: 0 !important;
+  }
+
+  #contact-form a.bg-white img {
+    width: 1.5rem;
+    height: 1.5rem !important;
+    max-width: none;
+  }
+}
+
+/* Restore the responsive horizontal padding the leak flattened. */
+@media (min-width: 640px) and (max-width: 768px) {
+  #leader {
+    padding-inline: 1.5rem !important;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 768px) {
+  #leader {
+    padding-inline: 2.5rem !important;
+  }
+}
 </style>
